@@ -187,6 +187,7 @@ export default {
         {value: 'fr', name:'Français'},
         {value: 'es', name:'Español'},
         {value: 'nl', name:'Nederlands'},
+        {value: 'zh', name:'中文'},
       ],
     };
   },

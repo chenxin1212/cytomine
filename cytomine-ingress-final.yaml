@@ -1,0 +1,67 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: cytomine-ingress
+  namespace: cytomine-production
+  annotations:
+    kubernetes.io/ingress.class: "traefik"
+spec:
+  rules:
+  - http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: web-ui
+            port:
+              number: 9090
+      - path: /api
+        pathType: Prefix
+        backend:
+          service:
+            name: core
+            port:
+              number: 8080
+      - path: /pims
+        pathType: Prefix
+        backend:
+          service:
+            name: pims
+            port:
+              number: 5000
+      - path: /iam
+        pathType: Prefix
+        backend:
+          service:
+            name: iam
+            port:
+              number: 8080
+      - path: /app-engine
+        pathType: Prefix
+        backend:
+          service:
+            name: app-engine
+            port:
+              number: 8080
+      - path: /cbir
+        pathType: Prefix
+        backend:
+          service:
+            name: cbir
+            port:
+              number: 6000
+      - path: /sam
+        pathType: Prefix
+        backend:
+          service:
+            name: sam
+            port:
+              number: 8000
+      - path: /repository
+        pathType: Prefix
+        backend:
+          service:
+            name: repository
+            port:
+              number: 8081

@@ -1,0 +1,10 @@
+apiVersion: traefik.io/v1alpha1
+kind: ServersTransport
+metadata:
+  name: pims-transport
+  namespace: cytomine-production
+spec:
+  forwardingTimeouts:
+    dialTimeout: 600s
+    idleConnTimeout: 600s
+    responseHeaderTimeout: 600s

@@ -14,7 +14,7 @@
 #
 
 global:
-  domainName:
+  domainName: 172.22.236.25
   affinity: {}
   tolerations: {}
 readOnceStorageClass: ''
